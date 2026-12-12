@@ -4,22 +4,47 @@
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
     <link rel="stylesheet" href="{{url_for('static', filename='css/style.css')}}">
-    <title>TaskFlow</title>
+    <title>{% block title %}TaskFlow{% endblock %}</title>
 </head>
 <body>
-    <aside>
-        <nav>
 
+    <aside class="sidebar">
+
+        <div class="logo">
+            <h2>TaskFlow</h2>
+        </div>
+
+        <nav class="navigation">
+            <a href="{{ url_for('dashboard') }}" class="nav-link active">
+                Dashboard
+            </a>
+
+            <a href="{{ url_for('tasks') }}" class="nav-link">
+                All Tasks
+            </a>
         </nav>
-    </aside>
-    <header>
-        {% block con %}
-        {% endblock %}
-    </header>
-    <main>
-        {%block content%}
-        {% endblock %}
-    </main>
+
+</aside>
+
+    <div class="main-container">
+
+        <header class="page-header">
+            <div class="header-content">
+                <h1>Dashboard</h1>
+                <p>Welcome back! Here's an overview of your tasks.</p>
+            </div>
+
+            <button class="add-task-btn" type="button">
+                + Add Task
+            </button>
+        </header>
+
+        <main>
+            {% block content %}
+            {% endblock %}
+        </main>
+
+    </div>
 
 </body>
 </html>
