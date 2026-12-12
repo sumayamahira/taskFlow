@@ -11,4 +11,8 @@ def create_app():
     def dashboard():
         return render_template("dashboard.html")
 
+    @app.route("/tasks")
+    def tasks():
+        return render_template("tasks.html")
+
     return app
