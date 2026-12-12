@@ -1,8 +1,63 @@
 {% extends "base.html" %}
-{%block con%}
-    <h1>Welcome to TaskFlow</h1>
-    <p>Your tasks, organized in one place.</p>
-{%endblock%}
+
+{% block title %}Dashboard | TaskFlow{% endblock %}
+
 {% block content %}
-    <h2>I'm Here</h2>
+
+<section class="dashboard-stats">
+
+    <div class="stat-card">
+        <h3>Total Tasks</h3>
+        <p class="stat-number">12</p>
+    </div>
+
+    <div class="stat-card">
+        <h3>Completed</h3>
+        <p class="stat-number completed">8</p>
+    </div>
+
+    <div class="stat-card">
+        <h3>Pending</h3>
+        <p class="stat-number pending">4</p>
+    </div>
+
+</section>
+
+<section class="recent-tasks">
+
+    <div class="section-header">
+        <h2>Recent Tasks</h2>
+        <a href="{{ url_for('tasks') }}" class="view-all-link">View All</a>
+    </div>
+
+    <div class="task-list">
+
+        <div class="task-item">
+            <div class="task-info">
+                <h3>Complete Python revision</h3>
+                <p>Priority: High</p>
+            </div>
+            <span class="task-status pending">Pending</span>
+        </div>
+
+        <div class="task-item">
+            <div class="task-info">
+                <h3>Review Flask fundamentals</h3>
+                <p>Priority: Medium</p>
+            </div>
+            <span class="task-status completed">Completed</span>
+        </div>
+
+        <div class="task-item">
+            <div class="task-info">
+                <h3>Design dashboard layout</h3>
+                <p>Priority: Low</p>
+            </div>
+            <span class="task-status pending">Pending</span>
+        </div>
+
+    </div>
+
+</section>
+
 {% endblock %}
